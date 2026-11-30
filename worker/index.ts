@@ -42,13 +42,16 @@ async function getContent(env: Env, user: string): Promise<Response> {
 }
 
 async function putContent(request: Request, env: Env, user: string): Promise<Response> {
-  if (Number(request.headers.get('Content-Length') ?? 0) > MAX_BODY_BYTES) {
+  // Measure the actual body rather than trusting Content-Length, which a client can omit
+  // (e.g. a chunked/streamed upload) to get around the limit.
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
     return fail(413, 'bad_request', 'Request is too large.');
   }
 
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(raw);
   } catch {
     return fail(400, 'bad_request', 'Request body must be JSON.');
   }

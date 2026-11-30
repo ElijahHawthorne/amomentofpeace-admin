@@ -62,6 +62,21 @@ npm run dev                      # terminal 2: editor + API on http://localhost:
 
 `npm run build` type-checks the frontend, the Worker and the shared schema (TypeScript project references), then bundles both.
 
+## Tests
+
+```bash
+npm test            # run once (also runs in CI before every deploy)
+npm run test:watch  # re-run on file changes
+```
+
+The suite ([Vitest](https://vitest.dev)) calls the Worker's real request handler, with Cloudflare Access and GitHub replaced by in-memory fakes ([test/helpers.ts](test/helpers.ts)), so it runs offline in well under a second:
+
+- **Authentication** ([test/auth.test.ts](test/auth.test.ts)): tests generate their own RSA signing keys and serve the public key as a JWKS, so they can mint genuinely valid Access tokens and specific invalid ones: forged signature, wrong audience, wrong issuer, expired, missing. They also confirm the localhost-only dev bypass can't be used on the real hostname.
+- **Content API and concurrency** ([test/content.test.ts](test/content.test.ts)): commits are attributed to the signed-in user and formatted consistently, non-ASCII text survives base64 encoding, and two tabs saving from the same version produce a `409` that preserves the first save instead of overwriting it.
+- **Schema** ([test/schema.test.ts](test/schema.test.ts)): field rules (phone, email, https-only links, ZIP), required lists, the announcements limit, and rejection of unknown keys.
+
+Each security check was mutation-tested: removing the audience check, the issuer check, the SHA precondition or server-side validation makes the corresponding test fail.
+
 ## One-time setup
 
 ### 1. Site repo: move content into JSON

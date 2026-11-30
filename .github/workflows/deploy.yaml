@@ -15,7 +15,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build # type-checks the app, Worker and shared schema, then bundles
+      - run: npm test # Worker API: auth, validation, conflict handling
+      - run: npm run build # type-checks the app, Worker, tests and shared schema, then bundles
 
   deploy:
     needs: build
