@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "massage-site-admin",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+
+  // Serve the React app as static assets; only /api/* runs the Worker code.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Only reachable through admin.amomentofpeacespa.com, which Cloudflare Access protects.
+  // The default *.workers.dev and preview URLs are turned off so there is no unprotected way in.
+  "routes": [{ "pattern": "admin.amomentofpeacespa.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+
+  "vars": {
+    // The site repo and file this app edits.
+    "GITHUB_OWNER": "ElijahHawthorne",
+    "GITHUB_REPO": "MomMassageWebsite",
+    "GITHUB_BRANCH": "main",
+    "CONTENT_PATH": "content/site.json",
+    "SITE_URL": "https://amomentofpeacespa.com",
+
+    // From Cloudflare Zero Trust. See README "Set up Cloudflare Access".
+    "ACCESS_TEAM_DOMAIN": "https://amomentofpeace.cloudflareaccess.com",
+    "ACCESS_AUD": "f7e276096d25d4ace2107c719961bec4db60ad2a13e2cb717dc08efbd3157c69"
+  },
+
+  // Secret (not in this file): CONTENT_REPO_TOKEN, set with `npx wrangler secret put CONTENT_REPO_TOKEN`.
+
+  "observability": { "enabled": true }
+}

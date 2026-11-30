@@ -1,0 +1,183 @@
+/* Brand palette shared with the main site (tailwind.config.js there). */
+:root {
+  --lavender-50: #faf6fc;
+  --lavender-100: #f3ebf6;
+  --lavender-200: #e5d5ed;
+  --lavender-400: #c39cd3;
+  --lavender-600: #835c97;
+  --lavender-700: #6f4a82;
+  --lavender-900: #3a2843;
+  --gold-50: #fefaf3;
+  --gold-100: #fdf0dc;
+  --gold-200: #fbe3c3;
+  --gold-300: #fad6a5;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+  --success: #1e6b3a;
+  --success-bg: #e7f4ec;
+
+  --radius: 12px;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px; /* slightly larger than default for easier reading */
+  line-height: 1.5;
+  color: var(--lavender-900);
+  background: var(--gold-50);
+}
+
+* { box-sizing: border-box; }
+/* Keep fields that get scrolled to (e.g. the first error) from hiding under the sticky top bar. */
+html { scroll-padding-top: 140px; }
+body { margin: 0; }
+h1, h2, h3 { font-family: Georgia, Cambria, 'Times New Roman', serif; margin: 0; }
+a { color: var(--lavender-700); }
+:focus-visible { outline: 3px solid var(--lavender-600); outline-offset: 2px; }
+
+.muted { color: var(--lavender-600); }
+.small { font-size: 0.85rem; margin: 2px 0 0; }
+.center { max-width: 480px; margin: 20vh auto; padding: 0 16px; text-align: center; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(254, 250, 243, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--gold-200);
+}
+.topbar-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar h1 { font-size: 1.4rem; }
+.actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.status { font-size: 0.9rem; color: var(--lavender-600); }
+.status-dirty { color: #8c6229; font-weight: 600; }
+
+/* ---------- Layout ---------- */
+.content { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; display: grid; gap: 20px; }
+.card {
+  background: #fff;
+  border: 1px solid var(--gold-200);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+.card h2 { font-size: 1.35rem; }
+.section-description { margin: -8px 0 0; color: var(--lavender-600); font-size: 0.95rem; }
+.stack { display: grid; gap: 14px; }
+.two-col, .three-col { display: grid; gap: 14px; }
+@media (min-width: 640px) {
+  .two-col { grid-template-columns: 1fr 1fr; }
+  .three-col { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+/* ---------- Fields ---------- */
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-weight: 600; font-size: 0.95rem; }
+.hint { margin: 0; font-size: 0.85rem; color: var(--lavender-600); }
+.error { margin: 0; font-size: 0.875rem; color: var(--danger); font-weight: 500; }
+.input {
+  font: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--lavender-200);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+textarea.input { resize: vertical; min-height: 84px; }
+.input:focus-visible { outline: 3px solid var(--lavender-400); outline-offset: 0; border-color: var(--lavender-600); }
+.input[aria-invalid='true'] { border-color: var(--danger); background: var(--danger-bg); }
+
+/* ---------- Lists ---------- */
+.item {
+  border: 1px solid var(--lavender-200);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--lavender-50);
+  display: grid;
+  gap: 12px;
+}
+.item-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.item-header h3 { font-size: 1.1rem; }
+.item-controls { display: flex; gap: 6px; flex-shrink: 0; }
+
+.prices { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.prices legend { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 4px; }
+.price-row, .hours-row, .paragraph-row { display: grid; gap: 10px; align-items: end; }
+.price-row { grid-template-columns: 1fr 1fr auto; }
+.price-remove { margin-bottom: 4px; }
+.hours-row { grid-template-columns: 1fr; padding-bottom: 12px; border-bottom: 1px solid var(--gold-100); }
+.paragraph-row { grid-template-columns: 1fr; }
+@media (min-width: 640px) {
+  .hours-row { grid-template-columns: 1fr 1fr auto; border-bottom: 0; padding-bottom: 0; }
+  .paragraph-row { grid-template-columns: 1fr auto; }
+  .hours-row .item-controls, .paragraph-row .item-controls { margin-bottom: 4px; }
+}
+
+.empty-state {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--gold-100);
+  color: var(--lavender-700);
+  font-size: 0.95rem;
+}
+
+/* ---------- Buttons ---------- */
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+.primary, .secondary {
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.primary { background: var(--lavender-700); color: #fff; }
+.primary:not(:disabled):hover { background: var(--lavender-600); }
+.secondary { background: #fff; border-color: var(--lavender-200); color: var(--lavender-900); }
+.secondary:hover { background: var(--lavender-50); }
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--lavender-200);
+  background: #fff;
+  color: var(--lavender-700);
+  font-size: 1rem;
+}
+.icon-button:not(:disabled):hover { background: var(--lavender-100); }
+.icon-button.danger { color: var(--danger); }
+.text-button {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--lavender-700);
+  font-weight: 600;
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.add-button {
+  padding: 14px;
+  border: 2px dashed var(--lavender-400);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lavender-700);
+  font-weight: 600;
+}
+.add-button:hover { background: var(--lavender-50); }
+
+/* ---------- Banners ---------- */
+.banner { padding: 12px 16px; border-radius: 10px; }
+.banner.success { background: var(--success-bg); color: var(--success); }
+.banner.danger { background: var(--danger-bg); color: var(--danger); }
+.banner a, .banner .text-button { color: inherit; }

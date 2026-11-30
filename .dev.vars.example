@@ -1,0 +1,15 @@
+# Copy to .dev.vars for local development (`npm run dev`). Never commit .dev.vars.
+
+# Skips the Cloudflare Access check, but ONLY for requests to localhost.
+DEV_AUTH_EMAIL=you@example.com
+
+# --- Option 1: fake GitHub (no token needed, nothing real is changed) ---
+# Run `npm run mock:github` in a second terminal.
+GITHUB_API_URL=http://localhost:8788
+CONTENT_REPO_TOKEN=mock
+
+# --- Option 2: real GitHub, on a scratch branch so the live site isn't touched ---
+# Create the branch once from the site repo: git push origin main:admin-test
+# Then comment out Option 1 and use:
+# CONTENT_REPO_TOKEN=github_pat_xxx
+# GITHUB_BRANCH=admin-test
