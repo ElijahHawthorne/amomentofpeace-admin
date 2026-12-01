@@ -26,12 +26,20 @@ describe('GET /api/content', () => {
     expect(data.sha).toBe('blob-sha-1');
   });
 
-  it('defaults announcements to an empty list for files saved before that field existed', async () => {
-    const { announcements: _, ...oldFormat } = sampleContent();
+  it('defaults optional lists to empty for files saved before those fields existed', async () => {
+    const { announcements: _a, servicesStatement: _s, ...oldFormat } = sampleContent();
     github = new FakeGitHub(oldFormat);
     vi.stubGlobal('fetch', github.fetch);
     const data = await load();
     expect(data.content.announcements).toEqual([]);
+    expect(data.content.servicesStatement).toEqual([]);
+  });
+
+  it('commits a services statement', async () => {
+    const { content, sha } = await load();
+    content.servicesStatement = ['Every session is tailored to you.', 'All sessions take place in a calm, private space.'];
+    expect((await save(content, sha)).status).toBe(200);
+    expect(JSON.parse(github.puts[0].fileText).servicesStatement).toEqual(content.servicesStatement);
   });
 
   it('refuses to serve a file that does not match the schema', async () => {

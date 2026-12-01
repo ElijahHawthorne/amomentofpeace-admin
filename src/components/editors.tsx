@@ -201,35 +201,55 @@ export function AnnouncementsEditor({
   );
 }
 
-// ---------- About paragraphs ----------
+// ---------- Paragraph lists (About, services statement) ----------
 
 export function ParagraphsEditor({
+  field,
   paragraphs,
   onChange,
   errors,
+  minItems = 1,
+  maxItems,
+  emptyMessage,
 }: {
+  /** Key in SiteContent, used to look up this list's validation errors. */
+  field: 'about' | 'servicesStatement';
   paragraphs: string[];
   onChange: (paragraphs: string[]) => void;
   errors: Errors;
+  minItems?: number;
+  maxItems?: number;
+  /** Shown when the list is empty (only reachable when minItems is 0). */
+  emptyMessage?: string;
 }) {
   return (
     <div className="stack">
-      {errors['about'] && <p className="error">{errors['about']}</p>}
+      {errors[field] && <p className="error">{errors[field]}</p>}
+      {paragraphs.length === 0 && emptyMessage && <p className="empty-state">{emptyMessage}</p>}
       {paragraphs.map((text, i) => (
         <div key={i} className="paragraph-row">
-          <TextField label={`Paragraph ${i + 1}`} multiline value={text} onChange={(v) => onChange(replaceItem(paragraphs, i, v))} error={errors[`about.${i}`]} />
+          <TextField
+            label={`Paragraph ${i + 1}`}
+            multiline
+            value={text}
+            onChange={(v) => onChange(replaceItem(paragraphs, i, v))}
+            error={errors[`${field}.${i}`]}
+          />
           <ItemControls
             index={i}
             count={paragraphs.length}
             itemLabel={`paragraph ${i + 1}`}
+            minItems={minItems}
             onMove={(a, b) => onChange(moveItem(paragraphs, a, b))}
             onRemove={(idx) => onChange(removeItem(paragraphs, idx))}
           />
         </div>
       ))}
-      <button type="button" className="text-button" onClick={() => onChange([...paragraphs, ''])}>
-        + Add a paragraph
-      </button>
+      {(maxItems === undefined || paragraphs.length < maxItems) && (
+        <button type="button" className="text-button" onClick={() => onChange([...paragraphs, ''])}>
+          + Add a paragraph
+        </button>
+      )}
     </div>
   );
 }

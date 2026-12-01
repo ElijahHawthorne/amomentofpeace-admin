@@ -48,6 +48,15 @@ describe('SiteContentSchema', () => {
     expect(errorsFor({ ...sampleContent(), announcements: Array(6).fill(one) }).announcements).toBe('Keep it to 5 announcements or fewer');
   });
 
+  it('allows an empty services statement, caps it at three paragraphs, and rejects blank ones', () => {
+    expect(errorsFor({ ...sampleContent(), servicesStatement: [] })).toEqual({});
+    expect(errorsFor({ ...sampleContent(), servicesStatement: ['One.', 'Two.', 'Three.'] })).toEqual({});
+    expect(errorsFor({ ...sampleContent(), servicesStatement: ['1', '2', '3', '4'] }).servicesStatement).toBe(
+      'Keep the statement to 3 paragraphs or fewer',
+    );
+    expect(errorsFor({ ...sampleContent(), servicesStatement: ['Fine.', '   '] })['servicesStatement.1']).toBe('Paragraph is required');
+  });
+
   it('rejects unknown keys at every level', () => {
     const content = sampleContent();
     (content.services[0] as Record<string, unknown>).extra = true;

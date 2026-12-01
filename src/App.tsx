@@ -224,12 +224,28 @@ export default function App() {
           <ServicesEditor services={draft.services} onChange={(services) => edit({ services })} errors={visibleErrors} />
         </Section>
 
+        <Section
+          id="services-statement"
+          title="Services statement"
+          description="One statement for the whole services section, shown centered below all the service cards."
+        >
+          <ParagraphsEditor
+            field="servicesStatement"
+            paragraphs={draft.servicesStatement}
+            onChange={(servicesStatement) => edit({ servicesStatement })}
+            errors={visibleErrors}
+            minItems={0}
+            maxItems={3}
+            emptyMessage="No statement right now, so nothing shows below the services on the website."
+          />
+        </Section>
+
         <Section id="hours" title="Hours">
           <HoursEditor hours={draft.hours} onChange={(hours) => edit({ hours })} errors={visibleErrors} />
         </Section>
 
         <Section id="about" title="About" description="Each paragraph shows as its own block of text.">
-          <ParagraphsEditor paragraphs={draft.about} onChange={(about) => edit({ about })} errors={visibleErrors} />
+          <ParagraphsEditor field="about" paragraphs={draft.about} onChange={(about) => edit({ about })} errors={visibleErrors} />
         </Section>
 
         <Section id="policies" title="Policies">

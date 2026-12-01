@@ -58,6 +58,9 @@ export const SiteContentSchema = z.strictObject({
   // Optional in the file (defaults to an empty list) so this editor can load content
   // saved before announcements existed. An empty list hides the section on the site.
   announcements: z.array(AnnouncementSchema).max(5, 'Keep it to 5 announcements or fewer').default([]),
+  // One statement for the whole services section, shown below the cards. Empty hides it.
+  // Defaults to [] so files saved before this field existed still load.
+  servicesStatement: z.array(required('Paragraph')).max(3, 'Keep the statement to 3 paragraphs or fewer').default([]),
 });
 
 export type SiteContent = z.infer<typeof SiteContentSchema>;
